@@ -1,0 +1,46 @@
+import React, { useState } from "react";
+
+export default function TodoList() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+
+  const addTask = () => {
+    if (task.trim() !== "") {
+      setTasks([...tasks, task]);
+      setTask(""); // clear input
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 p-5">
+      <h1 className="text-3xl font-bold mb-4">Daily To-Do List</h1>
+      
+      <div className="flex gap-2 mb-4">
+        <input
+          type="text"
+          placeholder="Enter your task..."
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+          className="border rounded-lg px-3 py-2 w-64"
+        />
+        <button
+          onClick={addTask}
+          className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
+        >
+          Add
+        </button>
+      </div>
+
+      <ul className="w-72 text-left">
+        {tasks.map((t, index) => (
+          <li
+            key={index}
+            className="bg-white p-2 my-1 rounded-lg shadow-sm border"
+          >
+            {index + 1}. {t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
